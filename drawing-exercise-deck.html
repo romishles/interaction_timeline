@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>חשיפה הדרגתית: ציור בזמן</title>
-<meta name="claude:search" content="תרגיל ציור בזמן לשיעור על חשיפה הדרגתית, בעיצוב של המצגת: רקע קרם, כותרות צרות וכבדות, הדגשה סגולה. סבב ראשון: הוראה ארוכה אחת עם הפרעות של עוגיות והרשאת מצלמה. סבב שני: שישה צעדים, כל אחד במסך משלו עם מספר ענק. בסוף שני הציורים זה לצד זה.">
+<meta name="claude:search" content="תרגיל ציור בזמן לשיעור על חשיפה הדרגתית, בעיצוב של המצגת: רקע קרם, כותרות צרות וכבדות, הדגשה סגולה. סבב ראשון: הוראה ארוכה אחת. סבב שני: שישה צעדים, כל אחד במסך משלו עם מספר ענק. בסוף שני הציורים זה לצד זה.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Heebo:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -39,7 +39,6 @@ svg{display:block}
 .meta{display:flex;align-items:center;gap:max(10px,.8vw);font-size:max(13px,.95vw)}
 .disp{font-family:var(--disp);font-weight:700;line-height:.95;letter-spacing:0;margin:0;color:var(--deep)}
 .mark{background:var(--pur);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.sub{font-weight:300;color:var(--soft);font-size:max(18px,1.9vw);margin:0}
 .btn{height:max(52px,3.6vw);padding:0 max(30px,2.6vw);border-radius:999px;background:var(--ink);color:#fff;font-size:max(18px,1.35vw);font-weight:500;transition:transform .12s,background .15s}
 .btn:hover{background:#000}
 .btn:active{transform:scale(.97)}
@@ -65,23 +64,6 @@ svg{display:block}
 .steps .bars{display:flex;gap:.6vw}
 .steps .bars i{flex:1;height:max(4px,.32vw);border-radius:4px;background:var(--rule)}
 .steps .bars i.on{background:var(--deep)}
-
-/* distractions in round 1 */
-#cookie{position:fixed;inset-inline:0;bottom:0;background:#FBFAF6;border-top:1px solid var(--rule);padding:1.4vw var(--m);display:flex;justify-content:space-between;align-items:center;gap:2vw;z-index:30;transform:translateY(110%);transition:transform .35s ease}
-#cookie.on{transform:none}
-#cookie b{display:block;font-weight:500;font-size:max(15px,1vw)}
-#cookie span{font-size:max(13px,.8vw);color:var(--soft)}
-#cookie .acts{display:flex;gap:.8vw;direction:ltr}
-.chip{height:max(36px,2.4vw);padding:0 max(16px,1.2vw);border-radius:999px;font-size:max(13px,.85vw);border:1.5px solid var(--ink)}
-.chip.dark{background:var(--ink);color:#fff}
-#perm{position:fixed;left:50%;top:58%;transform:translate(-50%,-50%) scale(.96);opacity:0;pointer-events:none;width:max(260px,17vw);background:#fff;border-radius:16px;box-shadow:0 10px 40px rgba(47,44,40,.18);text-align:center;z-index:31;transition:opacity .2s,transform .2s}
-#perm.on{opacity:1;transform:translate(-50%,-50%);pointer-events:auto}
-#perm .in{padding:1.4vw 1.2vw 1vw;display:grid;justify-items:center;gap:.4vw}
-#perm b{font-weight:500;font-size:max(14px,.95vw);line-height:1.35}
-#perm span{font-size:max(12px,.75vw);color:var(--soft)}
-#perm .two{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule)}
-#perm .two button{height:max(40px,2.6vw);font-size:max(13px,.85vw)}
-#perm .two button+button{border-inline-start:1px solid var(--rule);color:var(--soft)}
 
 /* drawing */
 #draw{flex-direction:column;gap:1.3vw}
@@ -147,7 +129,7 @@ canvas.locked{cursor:default}
 <section class="screen" id="read2">
   <div class="meta"><span class="pill">סבב 2</span><span id="r2meta"></span></div>
   <div class="body">
-    <div><h2 class="disp" id="r2head"></h2><p class="sub" id="r2sub"></p></div>
+    <div><h2 class="disp" id="r2head"></h2></div>
     <div class="num" id="r2num">1</div>
   </div>
   <div class="steps" id="steps2"><div class="lab"></div><div class="bars"></div></div>
@@ -187,24 +169,13 @@ canvas.locked{cursor:default}
   </div>
 </section>
 
-<div id="cookie" role="dialog" aria-label="עוגיות">
-  <div><b>האתר משתמש בעוגיות</b><span>אנחנו משתמשים בקובצי Cookie כדי לשפר את חוויית הגלישה שלך.</span></div>
-  <div class="acts"><button class="chip" data-x="cookie">הגדרות</button><button class="chip dark" data-x="cookie">אישור הכול</button></div>
-</div>
-<div id="perm" role="dialog" aria-label="הרשאה">
-  <div class="in">
-    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7l1.2-2.2h4.6L15.5 7"/><circle cx="12" cy="13.5" r="3.2"/></svg>
-    <b>״מצגת הציורים״ מבקשת<br>גישה למצלמה</b><span>כדי לצלם את הציור שלך.</span>
-  </div>
-  <div class="two"><button data-x="perm">אישור</button><button data-x="perm">לא לאפשר</button></div>
-</div>
 
 <script>
 {
 const T={
   r1text:'ציירו עציץ גדול עם פסים אלכסוניים, שיוצא ממנו גבעול ארוך עם עלה אחד מימין ושני עלים משמאל, ובראשו פרח עם שישה עלי כותרת עגולים ועיגול מנוקד באמצע. מעל העלה הימני עפה דבורה קטנה עם פסים, ובפינה השמאלית העליונה של הדף יש ענן קטן שמסתיר שמש.',
   r1read:15,r1draw:60,
-  r2:[['ציירו משולש הפוך באמצע הדף.','זה יהיה הגביע.'],['מעל המשולש, ציירו עיגול גדול.','כדור הגלידה הראשון.'],['מעליו, ציירו עוד עיגול קטן יותר.','כי כדור אחד זה לא מספיק.'],['ציירו קווים אלכסוניים על הגביע.','כמו רשת של וופל.'],['על הכדור העליון, ציירו דובדבן.','עם גבעול קטן.'],['ציירו כמה טיפות שנוזלות מהגלידה.','וזהו, סיימתם.']],
+  r2:['ציירו משולש הפוך באמצע הדף.','מעל המשולש, ציירו עיגול גדול.','מעליו, ציירו עוד עיגול קטן יותר.','ציירו קווים אלכסוניים על הגביע.','על הכדור העליון, ציירו דובדבן.','ציירו כמה טיפות שנוזלות מהגלידה.'],
   r2read:5,r2draw:12
 };
 if(location.hash==='#quick'){T.r1read=4;T.r1draw=6;T.r2read=1;T.r2draw=4;T.r2=T.r2.slice(0,2)}
@@ -268,12 +239,6 @@ function steps(el,k){el.querySelector('.lab').textContent=`STEP ${pad(k)} / ${pa
 function setNote(html,long){const n=$('note');n.classList.remove('open');n.innerHTML=html;
   if(long){$('more').onclick=()=>{const o=n.classList.toggle('open');$('more').textContent=o?'הסתר':'קרא עוד…'}}}
 
-/* distractions, round 1 reading only */
-let dt=[];
-document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>$(b.dataset.x).classList.remove('on'));
-function distract(on){dt.forEach(clearTimeout);dt=[];$('cookie').classList.remove('on');$('perm').classList.remove('on');
-  if(on){const s=T.r1read*1000;dt.push(setTimeout(()=>$('cookie').classList.add('on'),s*.15),setTimeout(()=>$('perm').classList.add('on'),s*.4))}}
-
 /* sound */
 let ac=null;
 function beep(f=660,d=.18){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.14,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
@@ -291,23 +256,23 @@ $('pause').onclick=()=>{if(phase!=='draw'&&phase!=='read')return;paused=!paused;
 $('skip').onclick=()=>{if(phase!=='draw'&&phase!=='read')return;if(paused)$('pause').click();endAt=performance.now();tick()};
 
 /* screens */
-function show(id,cnt){for(const s of['start','read1','read2','draw','thanks','compare'])$(s).classList.toggle('on',s===id);$('cnt').textContent=cnt||'';if(id!=='read1')distract(false);$('tline').style.width='0'}
+function show(id,cnt){for(const s of['start','read1','read2','draw','thanks','compare'])$(s).classList.toggle('on',s===id);$('cnt').textContent=cnt||'';$('tline').style.width='0'}
 function draw(sec,then){phase='draw';cur=null;cv.classList.remove('locked');resize();startTimer(sec,then)}
 function thanks(label,then){phase='idle';cur=null;clearInterval(timer);beep(520,.35);$('next').textContent=label;$('next').onclick=then;show('thanks')}
 
 /* flow */
 let si=0;
-function round1(){round=1;acts[1]=[];steps($('stepsD'),0);phase='read';$('r1text').textContent=T.r1text;show('read1','ROUND 01 / 02');distract(true);
+function round1(){round=1;acts[1]=[];steps($('stepsD'),0);phase='read';$('r1text').textContent=T.r1text;show('read1','ROUND 01 / 02');
   startTimer(T.r1read,()=>{beep(660,.15);$('draw').classList.remove('r2');$('dpill').textContent='סבב 1';
     setNote(`<div class="clip">${esc(T.r1text)}</div><button id="more">קרא עוד…</button>`,true);show('draw','ROUND 01 / 02');paint();draw(T.r1draw,()=>thanks('לציור השני',round2))})}
 function round2(){round=2;acts[2]=[];si=0;tool='marker';renderTools();step()}
 function step(){if(si>=N){thanks('להשוואה',showCompare);return}
-  const [h,sub]=T.r2[si],k=si+1;phase='read';
-  $('r2meta').textContent=`שלב ${k} מתוך ${N}`;$('r2head').textContent=h;$('r2sub').textContent=sub;$('r2num').textContent=k;steps($('steps2'),k);show('read2','ROUND 02 / 02');
+  const h=T.r2[si],k=si+1;phase='read';
+  $('r2meta').textContent=`שלב ${k} מתוך ${N}`;$('r2head').textContent=h;$('r2num').textContent=k;steps($('steps2'),k);show('read2','ROUND 02 / 02');
   startTimer(T.r2read,()=>{beep(660,.15);$('draw').classList.add('r2');$('dpill').textContent='סבב 2';setNote(`<span class="step">${esc(h)}</span>`,false);steps($('stepsD'),k);
     show('draw','ROUND 02 / 02');paint();draw(T.r2draw,()=>{si++;step()})})}
 function snap(r){const [w,h]=dims[r]||[cw,chh];const c=document.createElement('canvas');c.width=Math.round(w*1.5);c.height=Math.round(h*1.5);paint(c.getContext('2d',{willReadFrequently:true}),acts[r],w,h,1.5);return c.toDataURL('image/png')}
-function showCompare(){$('img1').src=snap(1);$('img2').src=snap(2);$('cap1').textContent=T.r1text;$('cap2').innerHTML='<ol>'+T.r2.map(([h])=>`<li>${esc(h)}</li>`).join('')+'</ol>';show('compare')}
+function showCompare(){$('img1').src=snap(1);$('img2').src=snap(2);$('cap1').textContent=T.r1text;$('cap2').innerHTML='<ol>'+T.r2.map(h=>`<li>${esc(h)}</li>`).join('')+'</ol>';show('compare')}
 $('go').onclick=async()=>{beep(660,.12);try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen()}catch(e){}round1()};
 setPausedUI();
 }
