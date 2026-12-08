@@ -6,19 +6,19 @@
 <title>תרגיל ציור</title>
 <meta name="claude:search" content="כלי ציור צבעוני ובהיר לכיתה, בסגנון מגש כלים של לוח לבן: עיפרון, טוש, מכחול, מחק ודלי צבע, ופלטה של שנים־עשר צבעים. תיאור מוצג בגדול לזמן קצוב, ואז מציירים על דף שממלא את המסך עם שעון ופס זמן. בסיבוב השני ההוראות מופיעות אחת אחרי השנייה, ובסוף שני הציורים מוצגים זה לצד זה. עובד עם עכבר, מגע או לוח גרפי.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
 <style>
 /*
 VOICE: bright, friendly, uncluttered; a toy box that stays out of the way.
 IDEA: a sheet of paper on a desk with a tray of real markers at its foot, like a whiteboard tool tray.
 PICTURE: the white paper fills the screen; a floating tray of small rounded line icons, tipped with the chosen colour.
-COLOUR and TYPE: white paper, lilac desk #F4F1FF, violet #7B5CFA, coral for the last seconds, twelve marker colours; Varela Round.
+COLOUR and TYPE: white paper, lilac desk #F4F1FF, violet #7B5CFA, coral for the last seconds, twelve marker colours; Fredoka.
 LAYOUT: floating note card on top, paper, floating tray at the bottom centre.
 */
 :root{color-scheme:light;--desk:#F4F1FF;--ink:#1E1B2E;--soft:#6B6880;--line:#E6E2F5;--card:#FFFFFF;--vio:#7B5CFA;--vioSoft:#EDE8FF;--hot:#F2545B;--sh:0 1px 2px rgba(30,27,46,.06),0 8px 24px rgba(30,27,46,.10)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 'Varela Round',Arial,sans-serif;overflow:hidden}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 'Fredoka',Arial,sans-serif;overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
 button:focus-visible{outline:3px solid var(--vio);outline-offset:3px}
 svg{display:block}
@@ -123,9 +123,9 @@ figcaption ol{margin:0;padding-inline-start:1.3em}
 <script>
 {
 const T={
-  r1text:'חתול ג׳ינג׳י ישן מכורבל על כרית סגולה, ליד חלון. מחוץ לחלון ירח צהוב וכמה כוכבים. על אדן החלון עציץ עם קקטוס, ולידו ספל קפה שיוצא ממנו אדים.',
+  r1text:'ינשוף יושב על ענף של עץ בלילה. מעליו ירח מלא, ולידו על הענף קן עם שתי ביצים. מתחת לעץ פטרייה אדומה עם נקודות לבנות.',
   r1read:15,r1draw:60,
-  r2:['אסטרונאוט מרחף באמצע הדף.','ביד אחת הוא מחזיק בלון אדום.','מאחוריו כוכב לכת עם טבעת כתומה.','בפינה רקטה קטנה, עם להבה שיוצאת ממנה.','מסביב כוכבים, ושביט אחד עם זנב.'],
+  r2:['לוויתן גדול באמצע הדף.','מהגב שלו יוצאת מזרקת מים.','מתחתיו תמנון קטן שמנופף בזרוע.','בצד סירה קטנה עם מפרש.','למעלה שמש ושני שחפים.'],
   r2read:5,r2draw:12
 };
 if(location.hash==='#quick'){T.r1read=3;T.r1draw=6;T.r2read=1;T.r2draw=4;T.r2=T.r2.slice(0,2)}
