@@ -64,6 +64,7 @@ canvas.locked{cursor:default}
 #big .track{top:0;bottom:auto;height:10px}
 #bigText{font-size:clamp(30px,3.6vw,58px);font-weight:600;line-height:1.4;max-width:1300px;text-wrap:balance}
 #big .clock{height:96px;min-width:140px;font-size:64px;border-radius:24px}
+#start{gap:32px}.title{font-size:clamp(48px,6.5vw,104px);font-weight:400;line-height:1.1;margin:0 0 8px;color:var(--ink);text-wrap:balance}
 #thanks h1{font-size:clamp(64px,9vw,140px);font-weight:800;line-height:1;margin:0;color:var(--vio)}
 /* compare */
 #compare{position:fixed;inset:0;background:var(--desk);overflow:auto;display:none;padding:clamp(24px,4vw,56px);z-index:6}
@@ -104,6 +105,7 @@ figcaption ol{margin:0;padding-inline-start:1.3em}
 
 <section class="screen on" id="start">
   <div class="dots" aria-hidden="true"><i style="background:#F24822"></i><i style="background:#FFC700"></i><i style="background:#14AE5C"></i><i style="background:#0D99FF"></i><i style="background:#9747FF"></i></div>
+  <h1 class="title">צריכים עזרה בציור</h1>
   <button class="btn" id="go">התחל</button>
 </section>
 <section class="screen" id="big"><div class="track"><div class="fill" id="bigFill"></div></div><div id="bigText"></div><div class="clock" id="bigClock"></div></section>
