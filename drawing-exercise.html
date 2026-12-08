@@ -68,8 +68,8 @@ canvas.locked{cursor:default}
 #thanks h1{font-size:clamp(64px,9vw,140px);font-weight:800;line-height:1;margin:0;color:var(--vio)}
 /* compare */
 #compare{position:fixed;inset:0;background:var(--desk);overflow:auto;display:none;padding:clamp(24px,4vw,56px);z-index:6}
-#compare.on{display:block}
-.wrap{max-width:1320px;margin:0 auto}
+#compare.on{display:flex}
+.wrap{width:100%;max-width:1320px;margin:auto}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:32px}
 figure{margin:0;background:var(--card);border-radius:24px;box-shadow:var(--sh);padding:20px}
 .num{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:16px;background:var(--vio);color:#fff;font-size:32px;font-weight:800;margin-bottom:16px}
@@ -123,9 +123,9 @@ figcaption ol{margin:0;padding-inline-start:1.3em}
 <script>
 {
 const T={
-  r1text:'ינשוף יושב על ענף של עץ בלילה. מעליו ירח מלא, ולידו על הענף קן עם שתי ביצים. מתחת לעץ פטרייה אדומה עם נקודות לבנות.',
+  r1text:'צייר.י כלב קטן שיושב בתוך קופסת קרטון. הוסיפ.י לו כובע מסיבה על הראש, ובלון כחול שקשור לקופסה. מאחוריו צייר.י חלון, ודרכו שמש ושני עננים.',
   r1read:15,r1draw:60,
-  r2:['לוויתן גדול באמצע הדף.','מהגב שלו יוצאת מזרקת מים.','מתחתיו תמנון קטן שמנופף בזרוע.','בצד סירה קטנה עם מפרש.','למעלה שמש ושני שחפים.'],
+  r2:['צייר.י עץ גדול באמצע הדף.','הוסיפ.י נדנדה שתלויה על אחד הענפים.','צייר.י ילדה שמתנדנדת עליה.','הוסיפ.י סנאי שמציץ מתוך העץ.','צייר.י למעלה שמש, ועפיפון בשמיים.'],
   r2read:5,r2draw:12
 };
 if(location.hash==='#quick'){T.r1read=3;T.r1draw=6;T.r2read=1;T.r2draw=4;T.r2=T.r2.slice(0,2)}
