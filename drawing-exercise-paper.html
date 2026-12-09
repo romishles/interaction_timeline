@@ -175,7 +175,7 @@ function step(){if(si>=N){beep(520,.4);show('end');return}
   startTimer(step2,$('clock2'),()=>{si++;step()})}
 $('go').onclick=async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen()}catch(e){}round1()};
 $('go2').onclick=()=>{si=0;step()};
-$('back').onclick=e=>{e.preventDefault();const u=$('back').href;try{if(document.fullscreenElement)document.exitFullscreen();window.top.location.href=u}catch(err){window.open(u,'_blank')}};
+$('back').onclick=e=>{e.preventDefault();const u=$('back').href;try{if(document.fullscreenElement)document.exitFullscreen()}catch(err){}let top=false;try{top=window.self===window.top}catch(err){}if(top){location.href=u}else{const w=window.open(u,'_blank');if(!w){try{window.top.location.href=u}catch(err){}}}};
 ui();
 }
 </script>
